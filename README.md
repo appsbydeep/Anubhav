@@ -1,100 +1,122 @@
-# Anubhav — A lifetime of experience. Preserved.
+# Anubhav
 
-**Scaler × Wispr Flow — Build for Bharat Hackathon** · **Category: Inclusive Education**
+**A lifetime of experience. Preserved.**
 
-Anubhav is a multilingual, voice-first AI platform that captures, structures, preserves, and transfers lived human expertise through guided voice conversations.
+*Speak. Preserve. Pass it on.*
 
-> **Most AI tools answer questions using what is already on the internet. Anubhav flips the direction: AI interviews humans to capture practical knowledge that AI itself does not possess.**
+Anubhav is a multilingual, voice-first AI platform designed to capture, preserve and transfer undocumented human knowledge through intelligent conversations.
 
-![Anubhav homepage with rotating personal, cultural, and professional knowledge showcase](docs/screenshots/homepage.png)
+Built for the **Scaler × Wispr Flow — India Runs on Voice Hackathon**, under the **Inclusive Education** category, Anubhav makes knowledge creation and learning accessible to people regardless of their language, typing ability or digital literacy.
 
----
+## The Problem
 
-## The Problem: Disappearing Human Knowledge
+Not all valuable knowledge exists in books, documents or on the internet.
 
-Every day, irreplaceable human wisdom vanishes without ever being written down:
+A grandmother's traditional recipes, an artisan's decades of craftsmanship, a farmer's practical wisdom and an experienced technician's understanding of machinery are often preserved only in their memories.
 
-- **Grandparents** carry decades of family recipes, seasonal techniques, remedies, and oral histories that rarely survive typed documentation.
-- **Traditional artisans** hold tactile mastery—how warp tension feels under a palm or when clay is ready to turn—that exists in muscle memory and local idioms, not textbooks.
-- **Experienced technicians and workers** retire with unwritten troubleshooting habits, machine-sound cues, and shift-handover instincts that younger colleagues struggle to relearn from scratch.
+When these individuals retire, pass away or stop practising their skills, valuable knowledge risks disappearing with them.
 
-Typed forms, English-only software, and complex publishing tools lock out the very people who hold this lifetime of experience. When they cannot share naturally in their own voice and language, society loses knowledge across generations.
-
----
+Traditional documentation tools require people to type, organize information and explain their expertise systematically. For many individuals, particularly older generations and skilled manual workers, these requirements create unnecessary barriers.
 
 ## Our Solution
 
-Anubhav gives anyone—regardless of typing fluency or English proficiency—a calm, conversational space to preserve what they know simply by speaking.
+Anubhav removes these barriers by making knowledge preservation as simple as having a conversation.
 
-- **Voice-First Capture**: Experts answer one thoughtful question at a time in **English**, **Hindi (हिन्दी)**, **Telugu (తెలుగు)**, or **Tamil (தமிழ்)**.
-- **Adaptive AI Interviewer**: Gemini listens to each spoken response, preserves domain terms and code-switching, and asks relevant follow-up questions to uncover details beginners often miss.
-- **Human-in-the-Loop Verification**: Before anything enters the library, the expert reviews the structured knowledge document, listens to their original audio, and can **correct details by voice**.
-- **Interactive Knowledge Hub**: Learners browse preserved records and ask **typed or spoken questions**—receiving grounded answers strictly cited from the expert’s words and original interview turns, or a clear notice when a detail was never captured.
+Users speak naturally in their preferred language while an intelligent AI interviewer asks relevant follow-up questions, uncovers practical insights and identifies missing details.
 
----
+The conversation is then transformed into structured, searchable and interactive knowledge that can be reviewed, preserved and learned from.
 
-## Core Differentiator
+## What Makes Anubhav Different?
 
-| Traditional AI | Anubhav |
-| --- | --- |
-| Learners prompt AI for generic web knowledge | **AI interviews humans** to elicit undocumented lived experience |
-| Encourages fluent, invented gap-filling | **Flags missing or unconfirmed details** explicitly instead of guessing |
-| Discards raw human voice after transcription | **Preserves original voice clips** alongside transcripts and citations |
-| Assumes English typing | **Multilingual voice-first** workflow in English, Hindi, Telugu, and Tamil |
+Most AI applications allow humans to ask AI questions.
 
----
+**Anubhav reverses that relationship: AI asks humans questions to capture knowledge that AI itself may not possess.**
 
-## Real-World Knowledge Applications
+Rather than simply transcribing speech, Anubhav actively explores human expertise through contextual follow-up questions.
 
-Anubhav organizes human expertise into three complementary pillars:
+The human is the expert. AI is the interviewer, organizer and facilitator.
 
-1. **Personal Knowledge** — Family recipes (such as traditional Andhra mango pickle), home remedies, terrace gardening lessons, and family oral histories passed down across generations.
-2. **Cultural Knowledge** — Traditional handloom weaving, clay pottery, Kalamkari natural dyeing, folk arts, and regional craftsmanship threatened by generational gaps.
-3. **Professional Knowledge** — Textile mill machine maintenance, carpentry joinery, hotel kitchen pacing, tailoring fit intuition, and pre-retirement employee handover routines.
+## One Platform. Every Kind of Human Knowledge.
 
----
+Anubhav is not restricted to a specific profession, industry or knowledge domain.
+
+| Knowledge category | Applications |
+|---|---|
+| Personal | Family recipes, memories, life lessons, home gardening and generational wisdom |
+| Cultural | Traditional craftsmanship, handloom weaving, pottery, farming practices and cultural traditions |
+| Professional | Equipment knowledge, employee knowledge transfer, operational expertise, vocational skills and apprenticeship training |
+
+All three applications use the same intelligent knowledge capture workflow.
 
 ## How It Works
 
-```text
-Speak ──▶ AI Interview ──▶ Structure ──▶ Review ──▶ Preserve ──▶ Learn
-```
+1. **Speak** — Choose a preferred language and begin sharing your knowledge.
+2. **Discover** — AI conducts an adaptive interview, asking thoughtful follow-up questions.
+3. **Structure** — Conversations are transformed into organized guides, recipes, manuals, lessons or procedures.
+4. **Review** — The knowledge holder reviews and corrects the captured information.
+5. **Preserve** — Approved knowledge, original voice recordings and transcripts are saved.
+6. **Learn** — Learners explore preserved knowledge and ask questions through voice or text.
 
-1. **Speak**: Select **English**, **Hindi**, **Telugu**, or **Tamil**, confirm consent, and record one spoken response at a time with pause, resume, and playback preview.
-2. **AI Interview**: Gemini transcribes the recording faithfully (preserving names, numbers, and natural code-switching) and asks a contextual follow-up question read aloud where supported.
-3. **Structure**: Once finished, Anubhav synthesizes the transcript into topic-specific sections, practical **Expert insights**, and explicit **Missing or unconfirmed** items.
-4. **Review**: The contributor edits metadata, inspects the structured document and original audio clips, and optionally uses **Correct by voice** to revise the draft.
-5. **Preserve**: Only expert-confirmed records (**Confirm and save**) are published to the persistent SQLite-backed library alongside their original audio clips.
-6. **Learn**: Learners search and filter the **Knowledge Hub** and ask text or voice questions in any supported language—answered strictly from the preserved record with verbatim quotes and turn citations.
+## Interactive Knowledge Hub
+
+Anubhav goes beyond conventional knowledge archives.
+
+Learners can interact with preserved expertise through AI-powered conversations. Instead of simply reading a document, they can ask questions, listen to responses, explore original recordings and understand the reasoning behind an expert's techniques.
+
+Answers are grounded in the selected knowledge record and its original interview. When information has not been captured, Anubhav acknowledges the gap rather than inventing an answer.
+
+The prototype includes 15 clearly labeled illustrative knowledge records demonstrating its versatility across personal, cultural and professional domains.
+
+## Key Features
+
+- Multilingual voice-first knowledge capture
+- Intelligent and adaptive AI interviews
+- Speech recognition and spoken AI responses
+- Automatic structured knowledge generation
+- Voice-based corrections and expert confirmation
+- Original audio and transcript preservation
+- Searchable Knowledge Hub
+- Interactive voice and text Q&A
+- Source-grounded answers
+- Responsive and accessible user interface
+- Demonstration mode without API credentials
+
+## Supported Languages
+
+- English
+- Hindi
+- Telugu
+- Tamil
+
+## Why Inclusive Education?
+
+Education is not limited to classrooms, textbooks or formal institutions.
+
+Anubhav enables experienced individuals to become knowledge contributors without requiring traditional documentation skills. It creates opportunities for younger generations, apprentices, vocational students and professionals to learn from real-world human expertise.
+
+By combining regional-language voice technology with intelligent knowledge preservation, Anubhav aims to make practical education more accessible, inclusive and intergenerational.
+
+## Our Mission
+
+No lifetime of valuable human knowledge should disappear simply because it was never written down.
+
+## Our Vision
+
+To create a world where human expertise can be preserved, discovered and passed on across generations, languages, cultures and industries.
+
+As AI continues to learn from humanity, Anubhav exists to ensure that humanity never loses what it already knows.
 
 ---
 
-## Multilingual Support
+## Current Prototype
 
-Anubhav supports the same end-to-end interview, correction, and learner Q&A workflow across four languages:
+Anubhav is a working local hackathon prototype built with Google Gemini, Next.js, TypeScript and SQLite.
 
-| Language | Script | Capture & Interview | Voice Q&A & Narration |
-| --- | --- | --- | --- |
-| **English** | Latin (`en-IN`) | ✅ | ✅ |
-| **Hindi** | हिन्दी (`hi-IN`) | ✅ | ✅ |
-| **Telugu** | తెలుగు (`te-IN`) | ✅ | ✅ |
-| **Tamil** | தமிழ் (`ta-IN`) | ✅ | ✅ |
+The application supports genuine multilingual AI interactions when configured with a Gemini API key, alongside a clearly labeled demonstration experience that runs without credentials.
 
-Cross-language Q&A is supported when Gemini is configured: a learner can ask a question in English (or Hindi, Telugu, or Tamil) against a record originally captured in another language and receive a grounded answer with original-text citations.
+It is packaged with Docker Compose for straightforward installation and independent evaluation.
 
----
-
-## Key Implemented Features
-
-- **Rotating Hero Showcase & Synchronized Audio Card**: The homepage hero cycles through Personal, Cultural, and Professional knowledge scenes with a 400ms crossfade, subtle slide indicator dots, `prefers-reduced-motion` support, and a synchronized floating sample conversation card powered by local browser speech synthesis (zero Gemini API credits consumed).
-- **Resilient Voice Recorder**: Browser `MediaRecorder` capture with live Web Audio level meter, pause/resume, playback check before upload, 8 MiB per-clip limit, and automatic retry retention if a network request fails.
-- **Idempotent Draft & Revision Persistence**: Live interviews (`live-<uuid>`) persist every accepted turn and audio file atomically in SQLite with optimistic revision locking (`409` conflict checks) and `requestId` idempotency so page refreshes never lose progress.
-- **Voice Corrections**: Contributors can record spoken corrections on `/review` to regenerate and verify the entire structured document before publishing.
-- **Grounded Interactive Knowledge Hub (`/library` & `/library/[id]`)**:
-  - Search and category filtering across **15 built-in illustrative sample records** plus all expert-confirmed live records.
-  - Typed or voice learner questions with server-verified `turnNumbers`, `sectionTitles`, and verbatim `evidenceQuote` matching.
-  - Explicit acknowledgment in the learner’s chosen language whenever requested information was not captured.
-- **Offline / Zero-Key Ready Mode**: Runs out of the box without credentials or an `.env` file—supporting the full `/capture?mode=sample` walkthrough, the 15-record Knowledge Library, prepared demonstration Q&A, and a tab-only local recorder.
+The current version is intended for trusted local use. Production-grade user authentication, private account isolation and secure public sharing are planned for future development.
 
 ---
 
@@ -102,37 +124,22 @@ Cross-language Q&A is supported when Gemini is configured: a learner can ask a q
 
 > All screenshots below were captured from a clean local instance using built-in illustrative sample records (no API keys, credentials, or private recordings).
 
-### 1. Homepage & Synchronized Hero Showcase
+### Homepage & Synchronized Hero Showcase
 ![Homepage hero with rotating knowledge showcase and synchronized sample conversation card](docs/screenshots/homepage.png)
 
-### 2. Guided Voice Interview (`/capture?mode=sample`)
+### Guided Voice Interview (`/capture?mode=sample`)
 ![Guided voice interview showing interviewer prompt, scripted sample response, and transcript panel](docs/screenshots/voice-interview.png)
 
-### 3. Structured Knowledge Review & Voice Corrections (`/review`)
+### Structured Knowledge Review & Voice Corrections (`/review`)
 ![Structured knowledge review document with turn-level source citations](docs/screenshots/knowledge-review.png)
 
 ![Expert insights, missing information callout, original audio accordion, and Confirm and save actions](docs/screenshots/knowledge-review-actions.png)
 
-### 4. Knowledge Hub (`/library`)
+### Knowledge Hub (`/library`)
 ![Knowledge Library with search, category filters, and sample knowledge cards](docs/screenshots/knowledge-hub.png)
 
-### 5. Interactive Q&A (`/library/traditional-handloom-weaving`)
+### Interactive Q&A (`/library/traditional-handloom-weaving`)
 ![Ask about this knowledge section showing suggested questions, voice question toggle, and grounded demonstration answer](docs/screenshots/interactive-qa.png)
-
----
-
-## Social Impact & Future Vision
-
-### Social Impact
-- **Preserves Generational Wisdom**: Captures family traditions, regional crafts, and oral heritage before they disappear.
-- **Lowers Digital Barriers**: Enables elders, rural artisans, and frontline technicians to contribute effortlessly by speaking in familiar languages.
-- **Accelerates Vocational Onboarding**: Helps workshops, small manufacturers, and community guilds transfer practical troubleshooting knowledge to younger workers.
-
-### Future Vision
-- **Expanded Indian Language Coverage**: Support for Marathi, Bengali, Kannada, Malayalam, Gujarati, Punjabi, Odia, and regional dialects.
-- **Community & Institutional Collections**: Shared workspace libraries for polytechnics, craft clusters, hospitals, and municipal teams with role-based moderation.
-- **Multi-Modal Capture**: Optional step-by-step photos or short clips paired with voice explanations of physical tools and techniques.
-- **Offline Sync for Low-Connectivity Regions**: Local-first queuing that syncs recorded interviews automatically when connectivity returns.
 
 ---
 
