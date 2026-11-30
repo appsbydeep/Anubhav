@@ -1,0 +1,13 @@
+services:
+  anubhav:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    volumes:
+      - anubhav-data:/app/data
+
+volumes:
+  anubhav-data:

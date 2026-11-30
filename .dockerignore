@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+*.log
+data/
+recordings/
+*.sqlite*
+*.webm
+*.m4a
+*.wav
+.git/
