@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { db, directory } from "@/lib/server/store";
+import { directory, readAudioMeta } from "@/lib/server/store";
+import { readSessionId } from "@/lib/server/session";
 export const runtime = "nodejs";
 export async function GET(
   req: Request,
@@ -8,7 +9,8 @@ export async function GET(
 ) {
   const { id } = await params;
   if (!/^[a-f0-9-]{36}$/.test(id)) return new Response(null, { status: 404 });
-  const row = db().prepare("SELECT mime FROM audio WHERE id=?").get(id);
+  const sessionId = await readSessionId();
+  const row = readAudioMeta(id, sessionId);
   if (!row) return new Response(null, { status: 404 });
   let data: Buffer;
   try {

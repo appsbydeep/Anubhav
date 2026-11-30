@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Detail from "@/components/detail";
 import { samples } from "@/lib/knowledge";
 import { aiStatus } from "@/lib/server/gemini";
+import { readSessionId } from "@/lib/server/session";
 import { readInterview } from "@/lib/server/store";
 export const dynamic = "force-dynamic";
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
   const title = id.startsWith("live-")
-    ? readInterview(id)?.record.title
+    ? readInterview(id, await readSessionId())?.record.title
     : samples.find((s) => s.id === id)?.title;
   return {
     title: title ?? "Knowledge record",
@@ -22,7 +23,7 @@ export default async function Page({ params, searchParams }: Props) {
   const unavailable = aiStatus();
   const liveAvailable = !unavailable;
   if (id.startsWith("live-")) {
-    const i = readInterview(id);
+    const i = readInterview(id, await readSessionId());
     if (i?.stage !== "saved") notFound();
     return (
       <Detail

@@ -15,11 +15,17 @@ import {
   db,
   directory,
   Problem,
+  checkAudioStorageLimit,
   createInterview,
   readInterview,
   updateInterview,
   transaction,
 } from "@/lib/server/store";
+import {
+  buildSessionCookie,
+  newSessionId,
+  readSessionId,
+} from "@/lib/server/session";
 import {
   aiStatus,
   interviewTurn,
@@ -32,9 +38,16 @@ import {
 } from "@/lib/server/gemini";
 
 export const runtime = "nodejs";
-const noStore = { "Cache-Control": "no-store" };
-const respond = (value: unknown, status = 200) =>
-  Response.json(value, { status, headers: noStore });
+const noStore = { "Cache-Control": "private, no-store", Vary: "Cookie" };
+const respond = (
+  value: unknown,
+  status = 200,
+  extraHeaders?: Record<string, string>,
+) =>
+  Response.json(value, {
+    status,
+    headers: extraHeaders ? { ...noStore, ...extraHeaders } : noStore,
+  });
 const uuid =
   /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 function field(form: FormData, key: string, max = 160) {
@@ -103,7 +116,33 @@ async function audio(form: FormData): Promise<Clip> {
       415,
       "This recording format is unsupported. Try another browser.",
     );
-  return { bytes: Buffer.from(await file.arrayBuffer()), mime };
+  const bytes = Buffer.from(await file.arrayBuffer());
+  if (mime === "audio/wav" && bytes.toString("ascii", 8, 12) === "WAVE") {
+    // RIFF files may include metadata or padding between fmt and data.
+    let silenceByte: number | undefined;
+    for (let offset = 12; offset + 8 <= bytes.length;) {
+      const chunk = bytes.toString("ascii", offset, offset + 4);
+      const size = bytes.readUInt32LE(offset + 4);
+      const start = offset + 8;
+      if (start + size > bytes.length)
+        throw new Problem(422, "The WAV recording is incomplete.");
+      if (chunk === "fmt " && size >= 16 && bytes.readUInt16LE(start) === 1)
+        silenceByte = bytes.readUInt16LE(start + 14) === 8 ? 128 : 0;
+      if (
+        chunk === "data" &&
+        silenceByte !== undefined &&
+        bytes
+          .subarray(start, start + size)
+          .every((value) => value === silenceByte)
+      )
+        throw new Problem(
+          422,
+          "No audible speech was detected. Check your microphone and record again.",
+        );
+      offset = start + size + (size % 2);
+    }
+  }
+  return { bytes, mime };
 }
 function parseLanguage(form: FormData, fallback: Language): Language {
   if (!form.has("language")) return fallback;
@@ -176,15 +215,20 @@ function parseLocalRecord(id: string, form: FormData): Knowledge | undefined {
       .filter((t) => t && typeof t.question === "string")
       .map((t) => ({
         question: t.question.slice(0, 1200),
-        answer: typeof t.answer === "string" ? t.answer.slice(0, 12000) : undefined,
+        answer:
+          typeof t.answer === "string" ? t.answer.slice(0, 12000) : undefined,
       })),
   };
 }
-function resolveKnowledgeRecord(id: string, form: FormData): Knowledge {
+function resolveKnowledgeRecord(
+  id: string,
+  form: FormData,
+  sessionId?: string,
+): Knowledge {
   if (id.startsWith("live-")) {
     if (!uuid.test(id.slice(5)))
       throw new Problem(400, "Invalid interview identifier.");
-    const current = readInterview(id);
+    const current = readInterview(id, sessionId);
     if (!current) throw new Problem(404, "This interview was not found.");
     if (current.stage !== "saved")
       throw new Problem(
@@ -204,11 +248,25 @@ function resolveKnowledgeRecord(id: string, form: FormData): Knowledge {
 const busy = new Set<string>();
 async function handle(req: Request) {
   const origin = req.headers.get("origin");
+  const requestHost =
+    req.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    req.headers.get("host");
+  let originHost: string | undefined;
+  if (origin) {
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      throw new Problem(403, "Invalid request origin.");
+    }
+  }
   if (
-    (origin && new URL(origin).host !== req.headers.get("host")) ||
+    (originHost && originHost !== requestHost) ||
     req.headers.get("sec-fetch-site") === "cross-site"
   )
-    throw new Problem(403, "Open Anubhav locally to use this action.");
+    throw new Problem(
+      403,
+      "Open Anubhav from its app origin to use this action.",
+    );
   const form = await formData(req);
   const op = field(form, "action");
   if (op === "speech") {
@@ -217,37 +275,42 @@ async function handle(req: Request) {
       headers: { ...noStore, "Content-Type": "audio/wav" },
     });
   }
+  const sessionId = await readSessionId();
   const id = field(form, "id");
   if (op === "transcribe") {
     if (aiStatus()) throw new Problem(503, aiStatus());
-    const record = resolveKnowledgeRecord(id, form);
+    const record = resolveKnowledgeRecord(id, form, sessionId);
     const language = parseLanguage(form, record.language);
     const clip = await audio(form);
     return respond({ question: await transcribeQuestion(language, clip) });
   }
   if (op === "ask") {
     if (aiStatus()) throw new Problem(503, aiStatus());
-    const record = resolveKnowledgeRecord(id, form);
+    const record = resolveKnowledgeRecord(id, form, sessionId);
     const language = parseLanguage(form, record.language);
     const history = parseHistory(form);
     const clip = form.has("audio") ? await audio(form) : undefined;
     return respond(
-      await grounded(
-        record,
-        clip ? "" : field(form, "question", 1200),
-        { language, history, clip },
-      ),
+      await grounded(record, clip ? "" : field(form, "question", 1200), {
+        language,
+        history,
+        clip,
+      }),
     );
   }
   if (!id.startsWith("live-") || !uuid.test(id.slice(5)))
     throw new Problem(400, "Invalid interview identifier.");
-  const current = readInterview(id);
+  const current = readInterview(id, sessionId);
   if (op === "start") {
     const language = field(form, "language") as Language;
     if (form.get("consent") !== "yes" || !languages.includes(language))
       throw new Problem(400, "Select a supported language and consent first.");
     if (aiStatus()) throw new Problem(503, aiStatus());
     if (current) return respond(current);
+    const owner = sessionId ?? newSessionId();
+    const cookieHeader = sessionId
+      ? undefined
+      : { "Set-Cookie": buildSessionCookie(owner, req) };
     const i: Interview = {
       record: {
         id,
@@ -267,10 +330,11 @@ async function handle(req: Request) {
       question: prompts[language][0],
       lastRequest: "",
     };
-    createInterview(i);
-    return respond(i, 201);
+    createInterview(i, owner);
+    return respond(i, 201, cookieHeader);
   }
-  if (!current) throw new Problem(404, "This interview was not found.");
+  if (!sessionId || !current)
+    throw new Problem(404, "This interview was not found.");
   const requestId = field(form, "requestId");
   if (!uuid.test(requestId))
     throw new Problem(400, "Invalid request identifier.");
@@ -297,6 +361,7 @@ async function handle(req: Request) {
           "Finish this interview to review the knowledge.",
         );
       clip = await audio(form);
+      checkAudioStorageLimit(clip.bytes.length);
       const result = await interviewTurn(
         record.language,
         record.turns,
@@ -319,6 +384,7 @@ async function handle(req: Request) {
           "The correction limit for this interview has been reached.",
         );
       clip = await audio(form);
+      checkAudioStorageLimit(clip.bytes.length);
       const result = await structure(record, clip);
       Object.assign(record, result.fields);
       record.turns.push({
@@ -349,8 +415,10 @@ async function handle(req: Request) {
     try {
       transaction(() => {
         if (file && clip)
-          db().prepare("INSERT INTO audio VALUES(?,?)").run(file, clip.mime);
-        updateInterview(current, previous);
+          db()
+            .prepare("INSERT INTO audio(id, owner, mime) VALUES(?,?,?)")
+            .run(file, sessionId, clip.mime);
+        updateInterview(current, previous, sessionId);
       });
     } catch (err) {
       if (target) unlinkSync(target);
